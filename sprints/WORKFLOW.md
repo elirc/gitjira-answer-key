@@ -1,6 +1,13 @@
 # Sprint Execution Choreography (applies to every sprint)
 
 Every sprint playbook (`sprint-01.md` … `sprint-15.md`) follows this same 6-phase order.
+
+> **As-built note (2026-10-06):** the standard below was only partly followed in elirc/gitjira. At tag `v1.0.0` the code has
+> 142 `// LEARN:` comments, 4 `// GOTCHA:`, 3 `// WHY:` and no `// TRY:`. `docs/concepts/` has 5 explainers
+> (idempotency, incremental-migration, parsing, state-machines, websockets), not one per sprint from 06 on. Commit bodies
+> from Sprint 06 on contain `Why this way:` 12 times and `Notice:` 14 times. Planted findings were caught as described, but
+> red→green pairs were often collapsed into one fix commit. See `README.md` (Plan vs. what was built).
+
 The AI generates **everything** — code, commits, PR, both sides of the review conversation.
 The junior's job is to observe, read, and do the exercises. The playbooks only list what is
 *specific* to each sprint; this file defines the repeating sequence.

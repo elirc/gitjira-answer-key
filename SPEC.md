@@ -1,6 +1,12 @@
 # GitJira — A Jira Clone Built to Upskill Junior Engineers
 
 **Version:** 1.0 (planning spec)
+
+> **As-built note (2026-10-06):** this is the plan, kept as written. Checked against elirc/gitjira at `v1.0.0` and current `main`:
+> - **Stack differences:** Node 22 (`.nvmrc` 22.16.0), not Node 20. There is no Zustand and no Tailwind; styling is CSS custom-property tokens in `packages/ui/src/tokens.css` plus a small `@gitjira/ui` package. Sprint 10 was an incremental `checkJs` + JSDoc migration (ADR 0020), not a JS→TS rewrite. Rich-text descriptions were deferred (ADR 0010), so there is no TipTap. Turborepo was never added. dnd-kit, TanStack Query, React 18, Express, Prisma, Socket.IO, BullMQ, Zod, Vitest and Playwright all match.
+> - **Process differences:** sprint PRs have 5–18 commits, not 8–20 (see `sprints/README.md`). Only one bug-issue + fix-PR pair exists (#29 → #30). From Sprint 10 on, each PR closes a single issue (usually the stakeholder request) rather than child issues. Branch protection ("CI green + 1 review") is not configured on the private repo; the GitHub API reports it unavailable on the current plan.
+> - **Scope cut:** several per-sprint features below were never built (for example email/digest delivery, epics/swimlanes, password reset, admin audit log). Each verified playbook's "As built" section lists the gaps for its sprint.
+
 **Purpose:** A production-grade Jira clone built across 15 sprints, where every sprint is a GitHub Pull Request packed with educational artifacts. The codebase is the curriculum: a junior SWE who studies (or builds) all 15 PRs should come out operating at a mid/senior level.
 
 ---

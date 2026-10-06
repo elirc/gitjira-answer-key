@@ -50,3 +50,29 @@ Closes issues 1–8.
 ## Phase 5 — Wrap-up
 - Tag `v0.9.0`; retro (theme: "the finding the audit missed").
 - Junior exercises: add a custom role and see what the matrix + generated tests force you to decide; run gitleaks against the planted fake secret in history and practice remediation; attempt three attacks from the threat model against staging and write up results.
+
+## As built: PR #119 (verified 2026-10-06)
+
+Checked against `gh pr view 119 -R elirc/gitjira`, its review threads, and tag `sprint-13`. The plan above is kept as written. These are the differences:
+
+- **9 commits, not 15:**
+  - matrix and policy module (one commit);
+  - authz refactor;
+  - helmet plus login rate limiting (one commit);
+  - OWASP table plus gitleaks plus dependabot (one commit);
+  - two gitleaks-CI follow-ups;
+  - the IDOR fix;
+  - dual-key limiting;
+  - docs.
+- **Rate limiting is in-process** (`apps/api/src/middleware/rate-limit.js`, a `Map` of request timestamps), not Redis. Headers come from `helmet()` with its defaults. There is no nonce-based CSP and no report-only rollout.
+- **Not built, in this sprint or later:**
+  - permission-aware UI;
+  - the CSRF commit;
+  - rich-text sanitization (there is no rich text, per ADR 0010);
+  - password reset;
+  - log out everywhere;
+  - the admin audit log.
+
+  Fail-fast env validation arrived in Sprint 15 (`feat(api): fail-fast env validation at boot`, Zod), not through dotenv-safe.
+- **Pentest framing kept:** the Reviewer's comment opens "Reviewing this one as an attacker". The IDOR was found in review as planned, but it was fixed in a single commit, `fix(api): object-level authz on attachment download (IDOR) — found in…`. Per the Author's reply, the exploit test `apps/api/test/attachment-idor.test.js` was written red first. Finding 2 was fixed by `fix(api): dual-key login rate limiting (IP AND account)`. The RBAC-vs-ABAC question was answered with ADR 0026.
+- **Closed only #112** (the stakeholder request). From Sprint 10 on, each PR closes a single issue (usually the stakeholder request) instead of 5–8 child issues. Tagged `v0.9.0`.

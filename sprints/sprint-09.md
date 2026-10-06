@@ -48,3 +48,13 @@ Closes issues 1–8.
 ## Phase 5 — Wrap-up
 - Tag `v0.5.0`; retro.
 - Junior exercises: add a "sprint ends tomorrow" cron job; add per-type notification mute preferences; break idempotency locally and watch the unique constraint catch it.
+
+## As built: PR #82 (verified 2026-10-06)
+
+Checked against `gh pr view 82 -R elirc/gitjira`, its review threads, and tag `sprint-09`. The plan above is kept as written. These are the differences:
+
+- **8 commits, not 14.** The worker, enqueue seam, fan-out and watchers landed as one commit, `feat: background notification jobs with BullMQ worker + fan-out`. The handler lives in `apps/api/src/jobs/notification-handler.js`, consumed by `apps/worker/src/index.js`. Two commits were small follow-ups: `fix(web): actually render the notification bell in the nav` and a migration-order fix.
+- **Not built, in this sprint or later:** Mailpit/react-email delivery, digest batching, request→job correlation ids, bull-board, and a project feed page. Mentions are parsed from plain comment text by regex (`packages/shared/src/mentions.js`), not from TipTap JSON, because rich text was deferred (ADR 0010).
+- **Finding 1** was caught as planned: the handler used `crypto.randomUUID()` as `dedupeKey`. The fix uses `${eventId}:${userId}` and treats `P2002` as already delivered. **Finding 2** was caught too: `markAllRead` is bounded by `createdAt <= now`. Both fixes landed in **one** commit, `fix: idempotent notification fan-out + bounded mark-all-read`, not the planned separate red and green commits.
+- The fan-out-on-write question was not a review thread. The PR body only cites ADR 0019.
+- Closed #77–#81 (five, not eight). Tagged `v0.5.0`.

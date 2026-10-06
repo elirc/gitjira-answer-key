@@ -44,3 +44,19 @@ Closes issues 1–6.
 ## Phase 5 — Wrap-up
 - Tag `v0.3.0`; retro.
 - Junior exercises: propose a `CANCELLED` state in a mini-ADR before coding it; write completion-edge tests (0 done, all done); revert Finding 2's fix and watch the mid-batch test fail.
+
+## As built: PR #66 (verified 2026-10-06)
+
+Checked against `gh pr view 66 -R elirc/gitjira`, its review threads, tag `sprint-07`, and current `main`. The plan above is kept as written. These are the differences:
+
+- **10 commits, 4 of them housekeeping:** `chore: lint and format sprint files`, two `style:` prettier passes, and `fix(db): reorder the sprints migration to sort after init`. The guard unit tests (`apps/api/test/sprint-state-machine.test.js`) shipped inside `feat(api): sprint lifecycle as an explicit state machine`.
+- **Not built, in this sprint or later:**
+  - epics, swimlanes and epic progress (planned commit 9);
+  - the sprint-scoped board header (8);
+  - scope-change detection in the report (10). `sprintReport` returns committed vs completed points only;
+  - inline estimate editing (11);
+  - drag between backlog and sprint (5). The backlog uses a `<select>` per issue.
+- **Both 🎯 findings** were raised as 🔴 review comments on `apps/api/src/services/sprint.service.js` and fixed together in one commit, `fix(api): catch the active-sprint race and make completion atomic`. `P2002` maps to the generic `conflict()` (code `CONFLICT`, message "Another sprint is already active in this project"), not to `SPRINT_ALREADY_ACTIVE`. Completion became one `$transaction` with a single `updateMany`. The test asserts that no issues are stranded; there is no injection-style mid-batch test.
+- The "epics as a separate table?" question does not appear in the PR conversation.
+- Closed #60–#65 (six, as planned). Tagged `v0.3.0`.
+- **Later change:** `4dba9ab` (2026-09-30) reworked completion and assignment again. Changes: serializable transactions with bounded retry, an `ACTIVE`-guarded completion, destination validation, and an `updatedAt` stale-write token. See the product repo's `astraupskill/` course.

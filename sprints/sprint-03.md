@@ -48,3 +48,14 @@ Closes issues 1–7.
 ## Phase 5 — Wrap-up
 - CHANGELOG; retro.
 - Junior exercises: add a `labels` array filter end-to-end; reproduce the key-allocation race by reverting the fix locally and running the concurrency test; write the DELETE authz test before reading the implementation.
+
+## As built: PR #27 (verified 2026-10-06)
+
+Checked against `gh pr view 27 -R elirc/gitjira` (commits, review threads) and tag `sprint-03`. The plan above is kept as written. These are the differences:
+
+- **12 commits, not 15.** Project CRUD, membership and issue creation landed together as `feat(api): add project and issue CRUD with nested routing`. The authz matrix shipped inside `test(api): add issue CRUD and cross-project authorization matrix`. There are no separate pagination, PATCH or seed commits. One commit was unplanned: `fix(shared): keep create-time defaults out of the PATCH schema`.
+- **Finding 1** landed as a red→green pair, not one `fix(api)` commit: `test(api): prove the issue-key race with concurrent creates (red)`, then `perf(api): allocate issue keys atomically (green)`.
+- **Finding 2** shipped as `perf(api): slim the issue list payload with a select projection`. The review comment sits on `apps/api/src/services/issue.service.js` (the API list query), not on a web commit.
+- **PATCH unknown-fields question:** the outcome was *not* "reject". The Author defended Zod's strip-unknown default and proposed a per-endpoint `.strict()` audit, filed as issue #28. The Reviewer agreed.
+- Closed issues #20–#26 (seven, as planned). Tagged `sprint-03` (0.0.3 in the product CHANGELOG), with no `v` tag.
+- The planned "bug issue + fix PR" artifact appeared once, right after this sprint: issue #29 → PR #30 `fix: validate and clamp issue-list ?limit`. It is the only such PR in the project.
